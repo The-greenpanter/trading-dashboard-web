@@ -1,0 +1,302 @@
+/* ---- The Green Panter tokens ------------------------------------------ */
+:root {
+  --naranja: #f27507;
+  --azul: #415aa6;
+  --violeta: #373ca6;
+  --azul-brillante: #3895ea;
+  --crema: #f2e8d5;
+  --negro: #0d0d0d;
+
+  --bg: #fafaf6;
+  --surface: #ffffff;
+  --line: rgba(13, 13, 13, 0.12);
+  --muted: #666666;
+
+  --crit-bg: #fde2dd;
+  --crit-fg: #8b1a05;
+  --warn-bg: #fff2c2;
+  --warn-fg: #8a6a00;
+  --ok-bg: #d9f4dc;
+  --ok-fg: #1f6a36;
+  --info-bg: #dfe9fc;
+  --info-fg: #1f3a8a;
+
+  --titular: 'Petit Formal Script', cursive;
+  --vollkorn: 'Vollkorn', Georgia, serif;
+  --mono: Consolas, Menlo, monospace;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 14px;
+  --pad: 16px;
+
+  --candle-up: #1f6a36;
+  --candle-down: #8b1a05;
+  --marker-long: #1f6a36;
+  --marker-short: #8b1a05;
+  --marker-win: #3895ea;
+  --marker-loss: #f27507;
+}
+
+/* ---- Reset / globals -------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--negro);
+  font-family: var(--vollkorn);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+a {
+  color: var(--azul);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--titular);
+  font-weight: 400;
+  margin: 0 0 0.4em 0;
+  color: var(--violeta);
+}
+
+h1 {
+  font-size: 1.8rem;
+}
+h2 {
+  font-size: 1.4rem;
+}
+h3 {
+  font-size: 1.15rem;
+}
+
+button {
+  font-family: var(--vollkorn);
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font-family: var(--vollkorn);
+  font-size: 14px;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+}
+
+pre {
+  background: #0f1422;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  overflow: auto;
+  font-size: 13px;
+}
+
+/* ---- Layout primitives ----------------------------------------------- */
+.app-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+}
+
+.app-body {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  overflow: hidden;
+}
+
+.main-pane {
+  overflow: auto;
+  padding: var(--pad);
+  background: var(--bg);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--pad);
+  margin-bottom: var(--pad);
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.spread {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---- Pills / badges -------------------------------------------------- */
+.pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.pill-win {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+.pill-loss {
+  background: var(--crit-bg);
+  color: var(--crit-fg);
+}
+.pill-be {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+.pill-open {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+.pill-info {
+  background: var(--info-bg);
+  color: var(--info-fg);
+}
+.pill-ok {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+.pill-crit {
+  background: var(--crit-bg);
+  color: var(--crit-fg);
+}
+.pill-warn {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+}
+
+/* ---- Tables ---------------------------------------------------------- */
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+table.data thead {
+  background: var(--crema);
+}
+
+table.data th,
+table.data td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+table.data tr:hover td {
+  background: rgba(56, 149, 234, 0.05);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--mono);
+}
+
+.num-pos {
+  color: var(--ok-fg);
+}
+.num-neg {
+  color: var(--crit-fg);
+}
+
+/* ---- Forms ----------------------------------------------------------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.field label {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.field input,
+.field select {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+
+button.btn {
+  background: var(--naranja);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: var(--r-sm);
+  font-weight: 700;
+}
+button.btn.secondary {
+  background: var(--azul);
+}
+button.btn.ghost {
+  background: transparent;
+  color: var(--azul);
+  border: 1px solid var(--azul);
+}
+
+/* ---- Responsive ------------------------------------------------------ */
+@media (max-width: 900px) {
+  .app-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-pane {
+    padding: 10px;
+  }
+}
+
+/* ---- Misc ------------------------------------------------------------ */
+.muted {
+  color: var(--muted);
+}
+
+.scroll-x {
+  overflow-x: auto;
+}
+
+.empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+}
